@@ -273,6 +273,7 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
 <dialog id="adlg">
   <h2>🛠 Info (shown on bills)</h2>
   <div class="agrid">
+    <label class="full">বাড়িওয়ালার নাম (বিলে দেখাবে)<input id="aowner" maxlength="60" placeholder="যেমন: Md Shohan"></label>
     <label>Contact number<input id="aphone" type="tel" maxlength="40" placeholder="01XXXXXXXXX"></label>
     <label>Email<input id="aemail" type="email" maxlength="60"></label>
     <label class="full"><span id="addrlabel">Address</span><input id="aaddr" maxlength="90"></label>
@@ -439,7 +440,7 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
     });f.units=out});
   }
   var state={houses:[mkHouse("H2","House 1","flat"),mkHouse("H1","House 2","room")],swapped:true,tenants:[],expenses:[],biz:blankBiz(),dueDay:0};
-  function blankBiz(a){a=a||{};var o={};["phone","email","note"].forEach(function(k){o[k]=a[k]?String(a[k]):""});o.logo=typeof a.logo==="string"&&/^data:image\//.test(a.logo)?a.logo:"";o.wm=!!a.wm;return o}
+  function blankBiz(a){a=a||{};var o={};["owner","phone","email","note"].forEach(function(k){o[k]=a[k]?String(a[k]):""});o.logo=typeof a.logo==="string"&&/^data:image\//.test(a.logo)?a.logo:"";o.wm=!!a.wm;return o}
   function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
   var real=today().slice(0,7),cur=real,filter="all",ref=null,timer=null,editing=null,shown=[],LS="basha-vara-v1";
   var $=function(id){return document.getElementById(id)};
@@ -1048,9 +1049,13 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
       g.fillRect(-14,2,12,12);g.fillRect(2,2,12,12);
       g.strokeStyle="#9fb4dc";g.lineWidth=4;g.beginPath();g.moveTo(-54,38);g.quadraticCurveTo(0,20,56,34);g.stroke();
       g.strokeStyle=NAVY;g.lineWidth=3;g.beginPath();g.moveTo(-50,34);g.quadraticCurveTo(-6,26,40,34);g.stroke();g.restore()}
-    drawLogo(M+32,62,64);
-    var TX=M+70,title=p.h.name||"বাসা ভাড়া",ts=26;font(ts,true);while(ts>16&&g.measureText(tr(title)).width>205){ts-=2;font(ts,true)}text(title,TX,40,ts,true,NAVY,false,205);
-    var hy=66;[p.h.address,biz.phone?"Phone: "+biz.phone:"",biz.email?"Email: "+biz.email:""].filter(Boolean).forEach(function(t){text(t,TX,hy,13,false,GREY,false,205);hy+=19});
+    drawLogo(M+22,40,44);
+    var TX=M+56,title=p.h.name||"বাসা ভাড়া",ts=26;font(ts,true);while(ts>16&&g.measureText(tr(title)).width>215){ts-=2;font(ts,true)}text(title,TX,40,ts,true,NAVY,false,215);
+    var hy=64;
+    /* under the house name: landlord's name (just the name), address, phone, email */
+    if(biz.owner){rawMode=true;text(biz.owner,TX,hy,15,true,"#374151",false,190);rawMode=false;hy+=21}
+    if(p.h.address)wrap(p.h.address,13,190).forEach(function(t){text(t,TX,hy,13,false,GREY,false,200);hy+=18});
+    [biz.phone?"Phone: "+biz.phone:"",biz.email?"Email: "+biz.email:""].filter(Boolean).forEach(function(t){text(t,TX,hy,13,false,GREY,false,200);hy+=19});
     text(paid?"RECEIPT":"INVOICE",W-M,40,24,true,NAVY,true);
     text("Bill no: "+cur.replace("-","")+"-"+c.id,W-M,62,11,false,GREY,true);
     text("বিল প্রস্তুতের তারিখ: "+fdate((c.billDate&&c.billDate[cur])||today()),W-M,80,12,false,GREY,true,290);
@@ -1069,7 +1074,7 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
     var flat=isFlat(p.h),info=[["Floor",p.f.name],["Unit",p.u.name,1]];if(!flat)info.push(["Room",p.r.name,1],["Fridge",hasFridge(c,cur)?"আছে":"নেই"]);if(c.advance)info.push(["Advance",fmt(c.advance)]);
     y=Math.max(left,column(318,flat?"UNIT":"ROOM",info))+6;
     trow("বিবরণ","পরিমাণ",true);
-    if(now)(flat?[["রুম ভাড়া",bp.rent],["বিদ্যুৎ বিল",bp.elec],["ময়লা বিল",bp.waste],["গ্যাস বিল",bp.gas]]:[["রুম ভাড়া",bp.rent],["বিদ্যুৎ বিল",bp.elec],["ফ্রিজ বিল",bp.fridge],["ময়লা বিল",bp.waste],["সিঁড়ি বিল",bp.stair]]).forEach(function(x){if(x[0]==="ফ্রিজ বিল"&&!x[1])return;trow(x[0]+" — "+mlabel(cur)+"",fmt(x[1]||0),false,false,isPaid(c));if(x[0]==="বিদ্যুৎ বিল"&&bp.used!=null)trow("পূর্বের ইউনিট "+bp.p+"  |  বর্তমান ইউনিট "+bp.c+"  |  ব্যবহৃত ইউনিট "+bp.used+(bp.rate!=null?" × "+fmt(bp.rate):""),"",false,true)});
+    if(now)(flat?[["রুম ভাড়া",bp.rent],["বিদ্যুৎ বিল",bp.elec],["ময়লা বিল",bp.waste],["গ্যাস বিল",bp.gas]]:[["রুম ভাড়া",bp.rent],["বিদ্যুৎ বিল",bp.elec],["ফ্রিজ বিল",bp.fridge],["ময়লা বিল",bp.waste],["সিঁড়ি বিল",bp.stair]]).forEach(function(x){if(x[0]==="ফ্রিজ বিল"&&!x[1])return;trow(x[0]+" — "+mlabel(x[0]==="বিদ্যুৎ বিল"?shift(cur,-1):cur)+"",fmt(x[1]||0),false,false,isPaid(c));if(x[0]==="বিদ্যুৎ বিল"&&bp.used!=null)trow("পূর্বের ইউনিট "+bp.p+"  |  বর্তমান ইউনিট "+bp.c+"  |  ব্যবহৃত ইউনিট "+bp.used+(bp.rate!=null?" × "+fmt(bp.rate):""),"",false,true)});
     var older=iv.prev.slice(0,-3);
     if(older.length)trow("Previous due — "+older.length+" older month(s)",fmt(sumRent(c,older)),false,true);
     iv.prev.slice(-3).forEach(function(m){trow("Previous due — "+mlabel(m),fmt(billFor(c,m)),false,true)});
@@ -1078,7 +1083,7 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
     if(also.length>3){var first=also.slice(0,-3);trow("Previous due — "+first.length+" older month(s)",fmt(first.reduce(function(a,m){return a+c.paid[m]},0)),false,true,true)}
     also.slice(-3).forEach(function(m){trow("Previous due — "+mlabel(m),fmt(c.paid[m]),false,true,true)});
     y+=14;var MAIN=NAVY,RED="#c62828";
-    box(M+150,y,W-M-(M+150),76,"#dbe6f7");
+    box(M+150,y,W-M-(M+150),76,"#eef3fb");
     g.fillStyle="#fdecec";g.beginPath();g.moveTo(M,y+12);g.lineTo(M+200,y+12);g.lineTo(M+178,y+76);g.lineTo(M,y+76);g.closePath();g.fill();
     g.strokeStyle=RED;g.lineWidth=2;g.stroke();
     text(paid?"PAID":"DUE",M+20,y+46,38,true,RED);
@@ -1212,7 +1217,7 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
   }
 
   /* ---------- buttons ---------- */
-  var AF={phone:"aphone",email:"aemail",note:"anote"};
+  var AF={owner:"aowner",phone:"aphone",email:"aemail",note:"anote"};
   var pendLogo="";
   function showLogo(){var im=$("alogoimg");im.hidden=!pendLogo;if(pendLogo)im.src=pendLogo;$("alogodel").hidden=!pendLogo;$("alogobtn").textContent=pendLogo?"🖼 লোগো বদলান":"🖼 লোগো আপলোড"}
   $("alogobtn").onclick=function(){$("alogofile").click()};
