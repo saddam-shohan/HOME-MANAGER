@@ -1049,14 +1049,14 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
       g.fillRect(-14,2,12,12);g.fillRect(2,2,12,12);
       g.strokeStyle="#9fb4dc";g.lineWidth=4;g.beginPath();g.moveTo(-54,38);g.quadraticCurveTo(0,20,56,34);g.stroke();
       g.strokeStyle=NAVY;g.lineWidth=3;g.beginPath();g.moveTo(-50,34);g.quadraticCurveTo(-6,26,40,34);g.stroke();g.restore()}
-    drawLogo(M+22,40,44);
-    var TX=M+56,title=p.h.name||"বাসা ভাড়া",ts=26;font(ts,true);while(ts>16&&g.measureText(tr(title)).width>215){ts-=2;font(ts,true)}text(title,TX,40,ts,true,NAVY,false,215);
+    drawLogo(M+36,44,68);
+    var TX=M+84,title=p.h.name||"বাসা ভাড়া",ts=26;font(ts,true);while(ts>16&&g.measureText(tr(title)).width>215){ts-=2;font(ts,true)}text(title,TX,40,ts,true,NAVY,false,215);
     var hy=64;
     /* under the house name: landlord's name (just the name), address, phone, email */
     if(biz.owner){rawMode=true;text(biz.owner,TX,hy,15,true,"#374151",false,190);rawMode=false;hy+=21}
     if(p.h.address)wrap(p.h.address,13,190).forEach(function(t){text(t,TX,hy,13,false,GREY,false,200);hy+=18});
     [biz.phone?"Phone: "+biz.phone:"",biz.email?"Email: "+biz.email:""].filter(Boolean).forEach(function(t){text(t,TX,hy,13,false,GREY,false,200);hy+=19});
-    text(paid?"RECEIPT":"INVOICE",W-M,40,24,true,NAVY,true);
+    text("ভাড়ার রশিদ",W-M,40,24,true,NAVY,true);
     text("Bill no: "+cur.replace("-","")+"-"+c.id,W-M,62,11,false,GREY,true);
     text("বিল প্রস্তুতের তারিখ: "+fdate((c.billDate&&c.billDate[cur])||today()),W-M,80,12,false,GREY,true,290);
     y=Math.max(hy,iv.total>0?122:112)+2;box(M,y,W-2*M,2,NAVY);y+=19;
@@ -1083,7 +1083,7 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
     if(also.length>3){var first=also.slice(0,-3);trow("Previous due — "+first.length+" older month(s)",fmt(first.reduce(function(a,m){return a+c.paid[m]},0)),false,true,true)}
     also.slice(-3).forEach(function(m){trow("Previous due — "+mlabel(m),fmt(c.paid[m]),false,true,true)});
     y+=14;var MAIN=NAVY,RED="#c62828";
-    box(M+150,y,W-M-(M+150),76,"#eef3fb");
+    box(M+150,y,W-M-(M+150),76,"#d3dff2");
     g.fillStyle="#fdecec";g.beginPath();g.moveTo(M,y+12);g.lineTo(M+200,y+12);g.lineTo(M+178,y+76);g.lineTo(M,y+76);g.closePath();g.fill();
     g.strokeStyle=RED;g.lineWidth=2;g.stroke();
     text(paid?"PAID":"DUE",M+20,y+46,38,true,RED);
