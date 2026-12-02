@@ -295,7 +295,7 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
 <dialog id="ntdlg">
   <h2>🆕 নতুন ভাড়াটিয়া</h2>
   <p class="note" id="ntnote"></p>
-  <div class="ulist" id="ntlist" style="max-height:48vh"></div>
+  <div class="ulist" id="ntlist" style="max-height:60vh"></div>
   <div class="hr" style="justify-content:flex-end;margin-top:14px"><button type="button" class="ghost" id="ntcancel">Cancel</button><button type="button" id="ntsave">Save</button></div>
 </dialog>
 <dialog id="wdlg">
@@ -1273,12 +1273,16 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
   $("newtbtn").onclick=function(){
     var h=house();
     if(isFlat(h)){toast("এটা শুধু রুম-টাইপ বাসার জন্য (বাসা ২)");return}
-    var list=activeNow().sort(function(a,b){return (b.start===cur)-(a.start===cur)||a.name.localeCompare(b.name)});
+    /* every tenant of this house in this month, in the same serial order as the table: floor, unit, room */
+    var list=[];h.floors.forEach(function(f){f.units.forEach(function(u){u.rooms.forEach(function(r){inRoom(r.id,cur).forEach(function(c){list.push({c:c,f:f,u:u,r:r})})})})});
     if(!list.length){toast("এই মাসে কোনো ভাড়াটিয়া নেই");return}
-    $("ntnote").textContent="যাঁদের টিক দেবেন, শুধু "+mlabel(cur)+" মাসে তাঁদের রুম ওই ইউনিটের বিদ্যুৎ বিলের ভাগ থেকে বাদ যাবে। বিদ্যুৎ বিল বাকি রুম ভাগ করে নেবে। আর সব বিল (ভাড়া, ময়লা, সিঁড়ি, ফ্রিজ) আগের মতোই। পরের মাস থেকে সব স্বাভাবিক।";
+    $("ntnote").textContent="মোট "+list.length+" জন ভাড়াটিয়া। যাঁদের টিক দেবেন, শুধু "+mlabel(cur)+" মাসে তাঁদের রুম ওই ইউনিটের বিদ্যুৎ বিলের ভাগ থেকে বাদ যাবে। বিদ্যুৎ বিল বাকি রুম ভাগ করে নেবে। আর সব বিল (ভাড়া, ময়লা, সিঁড়ি, ফ্রিজ) আগের মতোই। পরের মাস থেকে সব স্বাভাবিক।";
     var box=$("ntlist");box.textContent="";
-    list.forEach(function(c){var l=el("label"),i=el("input"),pl=place(c);i.type="checkbox";i.value=c.id;i.checked=noElec(c,cur);i.disabled=isPaid(c);
-      l.appendChild(i);l.appendChild(el("span",null,c.name+(c.start===cur?" 🆕":"")+" — "+N(pl.u.name)+" · "+N(pl.r.name)+(isPaid(c)?" (পেইড)":"")));box.appendChild(l)});
+    var lastU=null;
+    list.forEach(function(x){var c=x.c;
+      if(x.u!==lastU){lastU=x.u;var hd=el("p","note","🚪 "+N(x.u.name)+" ("+x.f.name+")");hd.style.cssText="font-weight:700;margin:8px 0 0;color:var(--text)";box.appendChild(hd)}
+      var l=el("label"),i=el("input");i.type="checkbox";i.value=c.id;i.checked=noElec(c,cur);i.disabled=isPaid(c);
+      l.appendChild(i);l.appendChild(el("span",null,N(x.r.name)+" — "+c.name+(c.start===cur?" 🆕":"")+(isPaid(c)?" (পেইড)":"")));box.appendChild(l)});
     $("ntdlg").showModal();
   };
   $("ntcancel").onclick=function(){$("ntdlg").close()};
