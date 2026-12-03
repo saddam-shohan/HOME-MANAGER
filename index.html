@@ -1062,19 +1062,18 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
       g.strokeStyle="#9fb4dc";g.lineWidth=4;g.beginPath();g.moveTo(-54,38);g.quadraticCurveTo(0,20,56,34);g.stroke();
       g.strokeStyle=NAVY;g.lineWidth=3;g.beginPath();g.moveTo(-50,34);g.quadraticCurveTo(-6,26,40,34);g.stroke();g.restore()}
     drawLogo(M+36,60,72);
-    var TX=M+84,title=slipName(p.h.name)||"বাসা ভাড়া",ts=26;font(ts,true);while(ts>16&&g.measureText(tr(title)).width>310){ts-=2;font(ts,true)}text(title,TX,40,ts,true,NAVY,false,310);
-    var hy=64;
+    var TX=M+84,title=slipName(p.h.name)||"বাসা ভাড়া",ts=33;font(ts,true);while(ts>16&&g.measureText(tr(title)).width>310){ts-=2;font(ts,true)}text(title,TX,39,ts,true,NAVY,false,310);
+    var hy=68;
     /* under the house name: landlord's name (just the name), address, phone, email */
     if(biz.owner){rawMode=true;text(biz.owner,TX,hy,17,true,"#374151",false,250);rawMode=false;hy+=23}
-    if(p.h.address)wrap(p.h.address,15,180).forEach(function(t){text(t,TX,hy,15,false,GREY,false,190);hy+=21});
-    [biz.phone?"Phone: "+biz.phone:"",biz.phone2?"Phone: "+biz.phone2:"",biz.email||""].filter(Boolean).forEach(function(t){text(t,TX,hy,15,false,GREY,false,190);hy+=21});
+    if(p.h.address)wrap(p.h.address,15,180).forEach(function(t){text(t,TX,hy,15,true,"#1f2937",false,190);hy+=21});
+    [biz.phone?"Phone: "+biz.phone:"",biz.phone2?"Phone: "+biz.phone2:"",biz.email||""].filter(Boolean).forEach(function(t){text(t,TX,hy,15,true,"#1f2937",false,190);hy+=21});
     var uname=String(p.u.name),us=26;rawMode=true;font(us,true);while(us>14&&g.measureText(uname).width>130){us-=1;font(us,true)}text(uname,W-M,40,us,true,NAVY,true,130);rawMode=false;
-    text("Bill no: "+cur.replace("-","")+"-"+c.id,W-M,66,12,false,GREY,true);
-    text("বিল প্রস্তুতের তারিখ: "+fdate((c.billDate&&c.billDate[cur])||today()),W-M,86,13,false,GREY,true,230);
+    text("বিল প্রস্তুতের তারিখ: "+fdate((c.billDate&&c.billDate[cur])||today()),W-M,76,16,true,"#4b5563",true,255);
     y=Math.max(hy,iv.total>0?128:112)+2+gap;box(M,y,W-2*M,2,NAVY);y+=22+gap;gaps+=2;
     /* due date: top-right corner, small grey label + bold date (label is dropped first if the line ever gets too wide) */
     if(iv.total>0){var dv=d?fdate(d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()):"–",dlab="বিল প্রদানের শেষ তারিখ:",dsz=18;font(dsz,true);var dvw=g.measureText(tr(dv)).width;font(15,true);var dlw=g.measureText(tr(dlab)).width;
-      text(dv,W-M,114,dsz,true,NAVY,true,W-2*M);if(dvw+dlw+8<=W-2*M)text(dlab,W-M-dvw-8,114,15,true,GREY,true)}
+      text(dv,W-M,114,dsz,true,"#000",true,W-2*M);if(dvw+dlw+8<=W-2*M)text(dlab,W-M-dvw-8,114,15,true,"#000",true)}
     function column(x,head,pairs){var yy=y;text(head,x,yy,17,true,NAVY);yy+=29;pairs.forEach(function(q){var big=x===M&&q[0]==="Name",vs=big?20:17;text(q[0],x,yy,16,true,"#374151",false,72);
       /* a long value is wrapped onto more lines so the full text always shows */
       var mw=x===M?190:170,words=(q[2]?String(q[1]):tr(String(q[1]))).split(/\s+/).filter(Boolean),lines=[],cur2="";font(vs,true);
@@ -1116,8 +1115,11 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
     g.fillStyle="#374151";g.fillRect(sgx,sgy+sgh+2,sgw,1.5);
         g.textAlign="center";font(19,true);g.fillStyle=NAVY;g.fillText(tr("স্বাক্ষর (বাড়িওয়ালা / কর্তৃপক্ষ)"),sgx+sgw/2,sgy+sgh+22,sgw+10);
     box(M,H-FOOT,W-2*M,1,LINE);
-    var contact=[slipName(p.h.name),biz.phone,biz.email].filter(Boolean).join("   •   ");
-    g.textAlign="center";font(18,true);g.fillStyle=NAVY;g.fillText(tr("ধন্যবাদ আপনার সহযোগিতার জন্য..."),W/2,H-45);font(15);g.fillStyle=GREY;g.fillText(tr(contact),W/2,H-19,W-2*M);
+    g.textAlign="center";font(15,true);g.fillStyle=NAVY;
+    var NOTE_RED="#c62828";g.fillStyle=NOTE_RED;
+    var nl=wrap("বিশেষ দ্রষ্টব্য: রুম ছাড়ার সিদ্ধান্ত কমপক্ষে ২ মাস আগে এবং মাসের ১ তারিখের মধ্যে জানাতে হবে। অন্যথায় তা গ্রহণযোগ্য হবে না।",16,W-2*M-10);
+    font(16,true);g.textAlign="center";g.fillStyle=NOTE_RED;g.strokeStyle=NOTE_RED;g.lineWidth=.5;
+    nl.forEach(function(l,i){var ly=H-FOOT/2-(nl.length-1)*12+i*24;g.fillText(l,W/2,ly,W-2*M);g.strokeText(l,W/2,ly,W-2*M)});
     return cv;
   }
   /* slip shows only the house name, without its number (e.g. "Fatema Villa 2" -> "Fatema Villa") */
