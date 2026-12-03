@@ -1061,7 +1061,7 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
       g.strokeStyle="#9fb4dc";g.lineWidth=4;g.beginPath();g.moveTo(-54,38);g.quadraticCurveTo(0,20,56,34);g.stroke();
       g.strokeStyle=NAVY;g.lineWidth=3;g.beginPath();g.moveTo(-50,34);g.quadraticCurveTo(-6,26,40,34);g.stroke();g.restore()}
     drawLogo(M+36,60,72);
-    var TX=M+84,title=p.h.name||"বাসা ভাড়া",ts=26;font(ts,true);while(ts>16&&g.measureText(tr(title)).width>330){ts-=2;font(ts,true)}text(title,TX,40,ts,true,NAVY,false,330);
+    var TX=M+84,title=slipName(p.h.name)||"বাসা ভাড়া",ts=26;font(ts,true);while(ts>16&&g.measureText(tr(title)).width>330){ts-=2;font(ts,true)}text(title,TX,40,ts,true,NAVY,false,330);
     var hy=64;
     /* under the house name: landlord's name (just the name), address, phone, email */
     if(biz.owner){rawMode=true;text(biz.owner,TX,hy,15,true,"#374151",false,300);rawMode=false;hy+=21}
@@ -1112,10 +1112,12 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
     var sgw=220,sgh=62,sgx=W-M-sgw,sgy=Math.ceil(y)+14;
         g.textAlign="center";font(13,true);g.fillStyle=NAVY;g.fillText(tr("স্বাক্ষর (বাড়িওয়ালা / কর্তৃপক্ষ)"),sgx+sgw/2,sgy+sgh+18,sgw);
     box(M,H-FOOT,W-2*M,1,LINE);
-    var contact=[p.h.name,biz.phone,biz.email].filter(Boolean).join("   •   ");
+    var contact=[slipName(p.h.name),biz.phone,biz.email].filter(Boolean).join("   •   ");
     g.textAlign="center";font(15,true);g.fillStyle=NAVY;g.fillText(tr("ধন্যবাদ আপনার সহযোগিতার জন্য..."),W/2,H-36);font(12);g.fillStyle=GREY;g.fillText(tr(contact),W/2,H-15,W-2*M);
     return cv;
   }
+  /* slip shows only the house name, without its number (e.g. "Fatema Villa 2" -> "Fatema Villa") */
+  function slipName(n){n=String(n||"").trim();var t=n.replace(/[\s\-–·]*[0-9\u09E6-\u09EF]+\s*$/,"").trim();return t||n}
   function refreshBill(){
     var c=billOf,iv=invoiceData(c);billCv=invoice(c);$("bimg").src=billCv.toDataURL("image/png");
     $("bpay").hidden=!iv.total;$("bpay").textContent="✓ পাওয়া গেছে "+fmt(iv.total);
