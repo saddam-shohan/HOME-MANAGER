@@ -1066,14 +1066,14 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
     var hy=68;
     /* under the house name: landlord's name (just the name), address, phone, email */
     if(biz.owner){rawMode=true;text(biz.owner,TX,hy,17,true,"#374151",false,250);rawMode=false;hy+=23}
-    if(p.h.address)wrap(p.h.address,15,180).forEach(function(t){text(t,TX,hy,15,true,"#1f2937",false,190);hy+=21});
-    [biz.phone?"Phone: "+biz.phone:"",biz.phone2?"Phone: "+biz.phone2:"",biz.email||""].filter(Boolean).forEach(function(t){text(t,TX,hy,15,true,"#1f2937",false,190);hy+=21});
+    if(p.h.address)wrap(p.h.address,13,190).forEach(function(t){text(t,TX,hy,13,true,"#1f2937",false,200);hy+=18});
+    [biz.phone?"Phone: "+biz.phone:"",biz.phone2?"Phone: "+biz.phone2:"",biz.email||""].filter(Boolean).forEach(function(t){text(t,TX,hy,13,true,"#1f2937",false,200);hy+=18});
     var uname=String(p.u.name),us=26;rawMode=true;font(us,true);while(us>14&&g.measureText(uname).width>130){us-=1;font(us,true)}text(uname,W-M,40,us,true,NAVY,true,130);rawMode=false;
     text("বিল প্রস্তুতের তারিখ: "+fdate((c.billDate&&c.billDate[cur])||today()),W-M,76,16,true,"#4b5563",true,255);
     y=Math.max(hy,iv.total>0?128:112)+2+gap;box(M,y,W-2*M,2,NAVY);y+=22+gap;gaps+=2;
     /* due date: top-right corner, small grey label + bold date (label is dropped first if the line ever gets too wide) */
-    if(iv.total>0){var dv=d?fdate(d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()):"–",dlab="বিল প্রদানের শেষ তারিখ:",dsz=18;font(dsz,true);var dvw=g.measureText(tr(dv)).width;font(15,true);var dlw=g.measureText(tr(dlab)).width;
-      text(dv,W-M,114,dsz,true,"#000",true,W-2*M);if(dvw+dlw+8<=W-2*M)text(dlab,W-M-dvw-8,114,15,true,"#000",true)}
+    if(iv.total>0){var dv=d?fdate(d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()):"–",dlab="বিল প্রদানের শেষ তারিখ:",dsz=17;font(dsz,true);var dvw=g.measureText(tr(dv)).width;font(13,true);var dlw=g.measureText(tr(dlab)).width;
+      text(dv,W-M,114,dsz,true,"#c62828",true,W-2*M);if(dvw+dlw+8<=W-2*M)text(dlab,W-M-dvw-8,114,13,true,"#000",true)}
     function column(x,head,pairs){var yy=y;text(head,x,yy,17,true,NAVY);yy+=29;pairs.forEach(function(q){var big=x===M&&q[0]==="Name",vs=big?20:17;text(q[0],x,yy,16,true,"#374151",false,72);
       /* a long value is wrapped onto more lines so the full text always shows */
       var mw=x===M?190:170,words=(q[2]?String(q[1]):tr(String(q[1]))).split(/\s+/).filter(Boolean),lines=[],cur2="";font(vs,true);
@@ -1105,7 +1105,7 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
     if(isPaid(c))text("Paid on "+fdate(c.pd[cur])+"   |   Method: "+(c.pm[cur]||"Cash")+"   |   Amount: "+fmt(got),M,y+8,15,true,null,false,W-2*M),y+=30;
     if(biz.note){var lines=wrap(biz.note,15,W-2*M-24);box(M,y,W-2*M,40+lines.length*22,"#f5f6fb");text("NOTE",M+12,y+19,15,true,NAVY);lines.forEach(function(l,i){text(l,M+12,y+45+i*22,15)});y+=50+lines.length*22}
     /* A6 bill: four of them fill one A4 sheet */
-    var FOOT=70,SIG=112,PAGE=849,need=Math.ceil(y)+SIG+FOOT;
+    var FOOT=78,SIG=112,PAGE=849,need=Math.ceil(y)+SIG+FOOT;
     if(!gap&&need<PAGE&&gaps){var add=Math.min(26,Math.floor((PAGE-need)/gaps));if(add>0)return invoice(c,S,add)}
     var H=Math.max(PAGE,need),cv=document.createElement("canvas"),ch=Math.min(H,TH);
     cv.width=W*S;cv.height=H*S;g=cv.getContext("2d");g.setTransform(S,0,0,S,0,0);g.fillStyle="#fff";g.fillRect(0,0,W,H);
@@ -1113,11 +1113,11 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
     g.drawImage(tmp,0,0,W*S,ch*S,0,0,W,ch);g.textBaseline="middle";
     var sgw=220,sgh=62,sgx=W-M-sgw,sgy=H-FOOT-SIG+8;
     g.fillStyle="#374151";g.fillRect(sgx,sgy+sgh+2,sgw,1.5);
-        g.textAlign="center";font(19,true);g.fillStyle=NAVY;g.fillText(tr("স্বাক্ষর (বাড়িওয়ালা / কর্তৃপক্ষ)"),sgx+sgw/2,sgy+sgh+22,sgw+10);
+        g.textAlign="center";font(19,true);g.fillStyle=NAVY;g.fillText(tr("স্বাক্ষর (কর্তৃপক্ষ)"),sgx+sgw/2,sgy+sgh+22,sgw+10);
     box(M,H-FOOT,W-2*M,1,LINE);
     g.textAlign="center";font(15,true);g.fillStyle=NAVY;
     var NOTE_RED="#c62828";g.fillStyle=NOTE_RED;
-    var nl=wrap("বিশেষ দ্রষ্টব্য: রুম ছাড়ার সিদ্ধান্ত কমপক্ষে ২ মাস আগে এবং মাসের ১ তারিখের মধ্যে জানাতে হবে। অন্যথায় তা গ্রহণযোগ্য হবে না।",16,W-2*M-10);
+    var nl=wrap("বিঃদ্রঃ রুম ছাড়ার সিদ্ধান্ত কমপক্ষে ২ মাস আগে এবং মাসের ১ তারিখের মধ্যে জানাতে হবে। অন্যথায় তা গ্রহণযোগ্য হবে না।",16,W-2*M-10);
     font(16,true);g.textAlign="center";g.fillStyle=NOTE_RED;g.strokeStyle=NOTE_RED;g.lineWidth=.5;
     nl.forEach(function(l,i){var ly=H-FOOT/2-(nl.length-1)*12+i*24;g.fillText(l,W/2,ly,W-2*M);g.strokeText(l,W/2,ly,W-2*M)});
     return cv;
@@ -1378,14 +1378,14 @@ dialog .btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
     toast("বিল তৈরি হচ্ছে…");
     setTimeout(function(){
       try{
-        var PW=2480,PH=3508,K=PW/1654,cw=PW/2,chh=PH/2,pad=36,pages=[],cv,g;
+        var PW=2480,PH=3508,K=PW/1654,MX=70,MY=125,cw=(PW-2*MX)/2,chh=(PH-2*MY)/2,pad=24,pages=[],cv,g;
         function guides(){g.save();g.setLineDash([14*K,10*K]);g.strokeStyle="#b8bdd0";g.lineWidth=2*K;g.beginPath();g.moveTo(PW/2,0);g.lineTo(PW/2,PH);g.moveTo(0,PH/2);g.lineTo(PW,PH/2);g.stroke();g.restore();
           function cut(x,yy,a){g.save();g.translate(x,yy);g.rotate(a);g.fillStyle="#fff";g.fillRect(-26*K,-22*K,52*K,44*K);g.fillStyle="#6b7280";g.font=(34*K)+"px "+FONT;g.textAlign="center";g.textBaseline="middle";g.fillText("✂",0,0);g.restore()}
           cut(34*K,PH/2,0);cut(PW-34*K,PH/2,Math.PI);cut(PW/2,34*K,Math.PI/2);cut(PW/2,PH-34*K,-Math.PI/2)}
         list.forEach(function(c,i){
           if(i%4===0){cv=document.createElement("canvas");cv.width=PW;cv.height=PH;g=cv.getContext("2d");g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";g.fillStyle="#fff";g.fillRect(0,0,PW,PH);pages.push(cv)}
           var b=invoice(c,3),k=Math.min((cw-2*pad)/b.width,(chh-2*pad)/b.height),w=b.width*k,h=b.height*k,q=i%4,col=q%2,row=Math.floor(q/2);
-          g.drawImage(b,col*cw+(cw-w)/2,row*chh+(chh-h)/2,w,h);
+          g.drawImage(b,MX+col*cw+(cw-w)/2,MY+row*chh+(chh-h)/2,w,h);
         });
         pages.forEach(function(p){g=p.getContext("2d");guides()});
         dl("vara-bills-"+H.name.replace(/[\\/:*?"<>|\s]+/g,"-")+"-"+cur+".pdf",makePdf(pages));
